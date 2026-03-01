@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Connexion - Emploi+</title>
+  <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+ :root {
+  --rose: #e91e63;
+  --blanc: #ffffff;
+  --noir: #000000;
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--noir);
+}
+
+.logo-text {
+  color: var(--rose);
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+/* Liens du menu */
+.nav-link {
+  color: var(--blanc);
+  font-weight: 500;
+  position: relative;
+  padding: 8px 12px;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--rose);
+}
+
+/* Soulignement élégant pour le lien actif */
+.nav-link.active {
+  color: var(--rose);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px; /* espace sous le texte */
+  width: 100%;
+  height: 2px;
+  background-color: var(--rose);
+  border-radius: 2px;
+}
+
+/* Séparateur double trait vertical */
+.separator {
+  display: inline-block;
+  width: 3px;              /* largeur totale */
+  height: 20px;            /* hauteur */
+  background: repeating-linear-gradient(
+    to right,
+    var(--blanc),
+    var(--blanc) 1px,
+    transparent 1px,
+    transparent 2px,
+    var(--blanc) 2px,
+    var(--blanc) 3px
+  );
+  margin: 0 10px;
+  opacity: 0.7;
+}
+
+  </style>
+</head>
+<body class="connexion-body">
+
+  <!-- Header -->
+ <header class="site-header">
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+    <div class="container-fluid">
+
+      <a class="navbar-brand" href="#">
+        <span class="logo-text">Emploi+</span>
+      </a>
+
+      <!-- ✅ Bouton hamburger -->
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- ✅ Menu avec ID -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto nav-menu">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="./index.html">Accueil</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="./offres.html">Offres d'emploi</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="./inscription.html">Inscription</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="./connexion.html">Connexion</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="./contact.html">Contact</a>
+          </li>
+
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+</header>
+
+  <!-- Section principale -->
+  <section class="form-section">
+    <div class="login-card">
+      <h2 class="text-center text-rose">Connexion</h2>
+      <form id="loginForm" class="mt-3">
+        <div class="mb-3">
+          <input type="email" id="email" class="form-control" placeholder="Email" required>
+        </div>
+        <div class="mb-3">
+          <input type="password" id="password" class="form-control" placeholder="Mot de passe" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Se connecter</button>
+      </form>
+      <p class="mt-3 text-center">Pas encore inscrit ? <a href="inscription.html" class="text-rose">Créer un compte</a></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <div class="col-md-4 mb-4">
+          <h5 class="text-rose">Liens utiles</h5>
+          <ul class="footer-list">
+            <li><a href="offres.html">Nos Offres</a></li>
+            <li><a href="inscription.html">Inscription</a></li>
+            <li><a href="connexion.html">Connexion</a></li>
+            <li><a href="index.html">Accueil</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5 class="text-rose">Réseaux sociaux</h5>
+          <ul class="footer-list">
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">TikTok</a></li>
+            <li><a href="#">WhatsApp</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5 class="text-rose">Contact</h5>
+          <p>Adresse : Cotonou, Bénin</p>
+          <p>Téléphone : +229 90 00 00 00</p>
+          <p>Email : contact@emploi-plus.com</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const infos = JSON.parse(localStorage.getItem("infos"));
+      if(infos){
+        window.location.href = "domaine.html"; // redirection vers la page domaine
+      } else {
+        alert("Aucun compte trouvé. Veuillez vous inscrire.");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact - Emploi+</title>
+  <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="./style.css">
+  
+  <style>
+  /* ============================ */
+/* FORMULAIRE CONTACT MODERNE    */
+/* ============================ */
+
+.contact-section {
+  background-color: #fde2eb; /* rose clair */
+}
+
+.contact-card {
+  background-color: #ffffff; /* blanc pour les champs et card */
+  color: #000000;
+  border-radius: 15px;
+  padding: 30px 25px;
+  box-shadow: 0 8px 25px rgba(233, 30, 99, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(233, 30, 99, 0.4);
+}
+
+.contact-card h2 {
+  color: #e91e63; /* rose principal */
+  font-weight: bold;
+}
+
+.form-control {
+  border-radius: 8px;
+  border: 1px solid #e91e63;
+  background-color: #fff;
+  color: #000;
+}
+
+.form-control::placeholder {
+  color: rgba(0,0,0,0.5);
+}
+
+.form-control:focus {
+  border-color: #e91e63;
+  box-shadow: 0 0 8px rgba(233,30,99,0.3);
+  background-color: #fff;
+  color: #000;
+}
+
+.btn-rose {
+  background-color: #e91e63;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 25px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.btn-rose:hover {
+  background-color: #fff;
+  color: #e91e63;
+  border: 2px solid #e91e63;
+}
+
+/* Responsive padding pour mobiles */
+@media (max-width: 768px) {
+  .contact-card {
+    padding: 25px 15px;
+  }
+}
+  </style>
+</head>
+<body class="contact-body">
+
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+    <div class="container-fluid">
+
+      <a class="navbar-brand" href="#">
+        <span class="logo-text">Emploi+</span>
+      </a>
+
+      <!-- ✅ Bouton hamburger -->
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- ✅ Menu avec ID -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto nav-menu">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="./index.html">Accueil</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="./offres.html">Offres d'emploi</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="./inscription.html">Inscription</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="./connexion.html">Connexion</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="./contact.html">Contact</a>
+          </li>
+
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+</header>
+
+<!-- FORMULAIRE CONTACT PROFESSIONNEL -->
+<div class="contact-section py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8">
+        <div class="contact-card shadow-lg rounded-4 p-4 p-md-5">
+          <h2 class="text-center text-rose mb-4">📩 Contactez-nous</h2>
+          <p class="text-center mb-4">Une question, une suggestion ou un partenariat ? Envoyez-nous un message !</p>
+
+          <form>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" class="form-control form-control-lg" placeholder="Nom complet" required>
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="form-control form-control-lg" placeholder="Email" required>
+              </div>
+              <div class="col-12">
+                <input type="text" class="form-control form-control-lg" placeholder="Sujet" required>
+              </div>
+              <div class="col-12">
+                <textarea class="form-control form-control-lg" rows="5" placeholder="Votre message..." required></textarea>
+              </div>
+              <div class="col-12 text-center">
+                <button type="submit" class="btn btn-rose btn-lg w-50">Envoyer</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="mt-4 text-center">
+            <p>Email : <a href="mailto:houngbononassiba@gmail.com" class="text-rose">houngbononassiba@gmail.com</a></p>
+            <p>Téléphone : <span class="text-rose">+229 01 57 51 46 07</span></p>
+            <p>Adresse : Cotonou, Bénin</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Footer -->
+   <footer class="footer">
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <div class="col-md-4 mb-4">
+          <h5 class="text-rose">Liens utiles</h5>
+          <ul class="footer-list">
+            <li><a href="offres.html">Nos Offres</a></li>
+            <li><a href="inscription.html">Inscription</a></li>
+            <li><a href="connexion.html">Connexion</a></li>
+            <li><a href="index.html">Accueil</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5 class="text-rose">Réseaux sociaux</h5>
+          <ul class="footer-list">
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">TikTok</a></li>
+            <li><a href="#">WhatsApp</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5 class="text-rose">Contact</h5>
+          <p>Adresse : Cotonou, Bénin</p>
+          <p>Téléphone : +229 90 00 00 00</p>
+          <p>Email : contact@emploi-plus.com</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

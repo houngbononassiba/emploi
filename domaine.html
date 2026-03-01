@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Domaine choisi - Emploi+</title>
+  <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: rgba(255, 182, 193, 0.9); /* rose clair brillant */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card-domaine {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+    }
+    .text-rose {
+      color: #e91e63;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card-domaine">
+    <h2 class="text-rose">Bienvenue sur votre domaine</h2>
+    <p id="domaineChoisi"></p>
+    <a href="offres.html" class="btn btn-primary mt-3">← Retour aux offres</a>
+  </div>
+
+  <script>
+    const infos = JSON.parse(localStorage.getItem("infos"));
+    if(infos){
+      document.getElementById("domaineChoisi").innerText = 
+        "Votre domaine choisi est : " + (infos.metier || "Non défini");
+    } else {
+      document.getElementById("domaineChoisi").innerText = 
+        "Aucun domaine trouvé. Veuillez vous inscrire.";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Compétences & Détails - Emploi+</title>
+  <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css">
+   <style>
+   :root {
+  --rose: #e91e63;
+  --rose-clair: #ffb6c1;
+  --blanc: #ffffff;
+  --noir: #000000;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--rose-clair);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.site-header .navbar {
+  background-color: var(--noir);
+  padding: 15px 40px;
+}
+.logo-text {
+  color: var(--rose);
+  font-weight: bold;
+  font-size: 1.6rem;
+}
+.nav-link {
+  color: var(--blanc) !important;
+  margin: 0 12px;
+  font-weight: 500;
+}
+.separator-double {
+  border-left: 3px double var(--rose);
+  height: 20px;
+  margin: 0 15px;
+}
+
+/* Contenu centré */
+.container {
+  flex: 1; /* occupe tout l’espace restant sous le header */
+  display: flex;
+  justify-content: center;
+  align-items: center; /* centre verticalement */
+}
+
+/* Bloc principal */
+.toggle-section {
+  width: 90%;
+  max-width: 900px;
+  background: var(--blanc);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+/* Boutons radio */
+.radio-group {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 20px;
+}
+.radio-group label {
+  font-weight: 600;
+  color: var(--rose);
+  cursor: pointer;
+}
+.radio-group input {
+  margin-right: 8px;
+}
+
+/* Titres */
+h4 {
+  color: var(--rose);
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Tableaux */
+.table {
+  margin: 0 auto;
+  width: 80%;
+  border: 2px solid var(--rose);
+}
+.table th {
+  background-color: var(--rose-clair);
+  color: var(--noir);
+  text-align: left;
+}
+.table td {
+  text-align: left;
+}
+
+/* Boutons Retour et Postuler */
+.btn-secondary {
+  background-color: var(--rose);
+  border: none;
+  color: var(--blanc);
+  font-weight: 500;
+}
+.btn-secondary:hover {
+  background-color: var(--noir);
+  color: var(--blanc);
+}
+
+.btn-dark {
+  background-color: var(--noir);
+  color: var(--blanc);
+  font-weight: 500;
+}
+.btn-dark:hover {
+  background-color: var(--rose);
+  color: var(--blanc);
+}
+   </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+      <div class="container-fluid d-flex justify-content-between align-items-center">
+        <!-- Logo -->
+        <a class="navbar-brand" href="index.html">
+          <span class="logo-text">Emploi+</span>
+        </a>
+        <!-- Menu centré -->
+        <div class="menu-center">
+          <ul class="navbar-nav d-flex flex-row justify-content-center align-items-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+            <span class="separator-double"></span>
+            <li class="nav-item"><a class="nav-link" href="offres.html">Compétences</a></li>
+            <span class="separator-double"></span>
+            <li class="nav-item"><a class="nav-link" href="offres.html">Détails</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="toggle-section">
+      <!-- Boutons radio -->
+      <div class="radio-group">
+        <label><input type="radio" name="toggle" value="competences" checked> Compétences</label>
+        <label><input type="radio" name="toggle" value="details"> Détails</label>
+      </div>
+
+      <!-- Contenu dynamique -->
+      <div id="competences"></div>
+      <div id="details" style="display:none;"></div>
+
+      <!-- Boutons Retour et Postuler -->
+      <div class="text-center mt-4 d-flex justify-content-between">
+        <a href="offres.html" class="btn btn-secondary w-50 me-2">← Retour aux offres</a>
+        <a href="inscription.html" class="btn btn-dark w-50">Postuler</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Récupérer paramètres URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id');
+    const view = urlParams.get('view');
+
+    // Données des offres (8 domaines)
+    const offres = {
+      1: { titre: "Développeur Full Stack", entreprise: "TechVision Solutions", localisation: "Paris", contrat: "CDI", salaire: "55 000 € - 75 000 €", competences: ["JavaScript, React, Node.js","API REST","Git, Docker","Travail en équipe"], details: "Développement d’applications modernes et scalables." },
+      2: { titre: "UI/UX Designer", entreprise: "CreativeHub Design", localisation: "Lyon", contrat: "CDI", salaire: "40 000 € - 55 000 €", competences: ["Figma, Adobe XD","Design responsive","Créativité","Communication"], details: "Création d’interfaces intuitives et esthétiques." },
+      3: { titre: "Consultant IT Cloud", entreprise: "FinanceCore International", localisation: "Toulouse", contrat: "CDI", salaire: "52 000 € - 72 000 €", competences: ["Cloud AWS/Azure","Infrastructure IT","Sécurité réseau","Conseil client"], details: "Consulting en solutions cloud et infrastructure." },
+      4: { titre: "Comptable Consolidation", entreprise: "FinanceCore International", localisation: "Bordeaux", contrat: "CDI", salaire: "45 000 € - 60 000 €", competences: ["Comptabilité générale","IFRS","Analyse financière","Rigueur"], details: "Gestion des consolidations financières." },
+      5: { titre: "Spécialiste SEO/SEM", entreprise: "CreativeHub Design", localisation: "Lyon", contrat: "CDI", salaire: "38 000 € - 50 000 €", competences: ["SEO/SEM","Google Analytics","Content marketing","Optimisation web"], details: "Optimisation de la visibilité en ligne." },
+      6: { titre: "Data Analyst", entreprise: "DataCorp Analytics", localisation: "Marseille", contrat: "CDI", salaire: "42 000 € - 58 000 €", competences: ["SQL, Python","Power BI, Tableau","Analyse statistique","Communication des résultats"], details: "Analyse et interprétation des données." },
+      7: { titre: "Chef de Projet Digital", entreprise: "WebInnov Agency", localisation: "Paris", contrat: "CDI", salaire: "50 000 € - 70 000 €", competences: ["Gestion de projet","Outils Agile","Coordination d’équipe","Communication"], details: "Pilotage de projets digitaux innovants." },
+      8: { titre: "Responsable Marketing", entreprise: "MarketPro Solutions", localisation: "Lille", contrat: "CDI", salaire: "48 000 € - 65 000 €", competences: ["Stratégie marketing","Études de marché","Gestion de budget","Leadership"], details: "Définition et mise en œuvre de stratégies marketing." }
+    };
+
+    // Affichage dynamique
+    const offre = offres[id];
+    const competencesDiv = document.getElementById('competences');
+    const detailsDiv = document.getElementById('details');
+
+    if (offre) {
+      competencesDiv.innerHTML = `
+        <h4>Compétences requises - ${offre.titre}</h4>
+        <table class="table table-bordered">
+          <thead class="table-light">
+            <tr><th>Compétences</th></tr>
+          </thead>
+          <tbody>
+            ${offre.competences.map(c => `<tr><td>${c}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      `;
+      detailsDiv.innerHTML = `
+        <h4>Détails du poste - ${offre.titre}</h4>
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Entreprise</th><td>${offre.entreprise}</td></tr>
+            <tr><th>Localisation</th><td>${offre.localisation}</td></tr>
+            <tr><th>Contrat</th><td>${offre.contrat}</td></tr>
+            <tr><th>Salaire</th><td>${offre.salaire}</td></tr>
+            <tr><th>Description</th><td>${offre.details}</td></tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    // Gestion des radios
+    const radios = document.querySelectorAll('input[name="toggle"]');
+    radios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        if (radio.value === 'competences') {
+          competencesDiv.style.display = 'block';
+          detailsDiv.style.display = 'none';
+        } else {
+          competencesDiv.style.display = 'none';
+          detailsDiv.style.display = 'block';
+        }
+      });
+    });
+
+    // Afficher directement la vue demandée
+    if (view === "details") {
+      document.querySelector('input[value="details"]').checked = true;
+      competencesDiv.style.display = 'none';
+      detailsDiv.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>

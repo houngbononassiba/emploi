@@ -1,0 +1,751 @@
+:root {
+  --rose: #e91e63;
+  --blanc: #ffffff;
+  --noir: #000000;
+  --gris: #2f2f2f; /* gris foncé élégant */
+  --gris-clair: #f5f5f5; /* gris clair élégant */
+  --rose-clair: #ffb6c1;    /* rose clair lumineux */
+--noir-clair: #333333;   /* noir clair lumineux */
+
+
+}
+
+/* Corps */
+.home-body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  background-color: var(--blanc);
+}
+
+/* ---------------- HEADER ---------------- */
+.site-header .navbar {
+  background-color: var(--noir) !important;
+  padding: 15px 40px;
+}
+.logo-text {
+  color: var(--rose);
+  font-weight: bold;
+  font-size: 1.6rem;
+}
+.nav-menu {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-right: 40px;
+}
+.nav-link {
+  color: var(--blanc) !important;
+  margin: 0 12px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+.nav-link:hover {
+  color: var(--rose) !important;
+}
+.separator {
+  border-left: 2px solid var(--rose);
+  border-right: 2px solid var(--rose);
+  height: 20px;
+  margin: 0 15px;
+}
+
+/* ---------------- HERO ---------------- */
+.hero {
+  min-height: 80vh;
+  background: url("./image/reine.jpeg") no-repeat center center;
+  background-size: cover;
+  position: relative;
+  margin-top: 80px;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(233, 30, 99, 0.4);
+  z-index: 1;
+}
+.hero-overlay {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+.hero-content {
+  color: var(--blanc);
+  padding: 50px;
+  border-radius: 10px;
+  text-align: center;
+  text-shadow: 0 0 12px rgba(0,0,0,0.6);
+}
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+/* Boutons */
+.btn-primary {
+  background-color: var(--rose);
+  border: none;
+  padding: 10px 20px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+.btn-primary:hover {
+  background-color: var(--blanc);
+  color: var(--noir);
+  border: 1px solid var(--rose);
+}
+.btn-outline-primary {
+  border: 2px solid var(--rose);
+  color: var(--rose);
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 6px;
+}
+.btn-outline-primary:hover {
+  background-color: var(--rose);
+  color: var(--blanc);
+}
+
+/* ---------------- SECTIONS ---------------- */
+section {
+  padding: 90px 0;
+}
+.categories {
+  background-color: #fce4ec; /* rose clair */
+  color: var(--rose);
+}
+.features {
+  background-color: var(--rose-clair);
+  color: var(--blanc);
+}
+.stats {
+  background-color: var(--blanc);
+}
+.testimonials {
+  background-color: var(--gris-clair);
+  color: var(--rose);
+
+}
+.recent-offers {
+  background-color: var(--rose-clair);
+  color: var(--noir);
+}
+
+/* ---------------- CATEGORIES ---------------- */
+.category-box {
+  font-weight: bold;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 8px;
+}
+.category-box:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+}
+
+/* ---------------- STATS ---------------- */
+.stats h2 {
+  color: var(--rose);
+  margin-bottom: 40px;
+}
+.stats .row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap; /* force une seule ligne */
+}
+.stats .col-md-3 {
+  flex: 1;
+  background-color: var(--noir);
+  color: var(--blanc);
+  padding: 30px;
+  border-radius: 10px;
+  margin: 0 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+  text-align: center;
+}
+.stats .col-md-3:hover {
+  transform: translateY(-5px);
+}
+.stats h4 {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.stats p {
+  font-size: 1rem;
+}
+
+/* ---------------- TESTIMONIALS ---------------- */
+.testimonials p {
+  background: rgba(255,255,255,0.15);
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  font-size: 1rem;
+  margin-bottom: 25px;
+}
+
+/* ---------------- OFFRES ---------------- */
+.text-rose {
+  color: var(--noir);
+}
+.offre-card {
+  border: 2px solid var(--rose);
+  background-color: var(--gris-clair); 
+  color: var(--noir);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+.offre-card:hover {
+  transform: translateY(-8px);
+}
+.offre-card .urgent {
+  color: var(--rose);
+  font-weight: bold;
+}
+.offre-card .btn-primary {
+  background-color: var(--noir);
+  border: none;
+}
+.offre-card .btn-primary:hover {
+  background-color: var(--rose);
+  color: var(--blanc);
+  border: 1px solid var(--rose);
+}
+/* ---------------- OFFRES ---------------- */
+
+.offres {
+  background-color: var(--rose-clair);
+  padding-top: 100px;
+  padding-bottom: 60px;
+}
+.offres h2 {
+  color: var(--noir);
+  font-weight: bold;
+}
+.offre-card {
+  border: 2px solid var(--rose);
+  background-color: var(--blanc);
+  color: var(--noir);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.offre-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+.offre-card h5 {
+  font-weight: bold;
+}
+.offre-card .btn-primary {
+  background-color: var(--noir);
+  border: none;
+}
+.offre-card .btn-primary:hover {
+  background-color: var(--blanc);
+  color: var(--noir);
+  border: 1px solid var(--rose);
+}
+.offre-card .btn-outline-primary {
+  border: 2px solid var(--rose);
+  color: var(--rose);
+}
+.offre-card .btn-outline-primary:hover {
+  background-color: var(--rose);
+  color: var(--blanc);
+}
+
+
+
+
+/* ---------------- FOOTER ---------------- */
+.footer {
+  background-color: var(--noir);
+  color: var(--blanc);
+  padding: 50px 0;
+}
+.footer h5 {
+  margin-bottom: 20px;
+  color: #e91e63;
+}
+.footer-list {
+  list-style-type: none;
+  padding-left: 0;
+}
+.footer-list li {
+  margin-bottom: 10px;
+}
+.footer-list a {
+  color: var(--blanc);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+.footer-list a:hover {
+  color: var(--blanc);
+  text-decoration: underline;
+}
+
+
+
+
+
+/* verification */
+:root {
+  --rose: #e91e63;
+  --rose-clair: #ffb6c1;
+  --blanc: #ffffff;
+  --noir: #000000;
+}
+
+body.verification-body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: rgba(255, 182, 193, 0.85); /* rose clair avec opacité */
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Conteneur centré */
+.form-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  margin-top: 120px; /* espace sous le header */
+}
+
+/* Carte de vérification */
+.verify-card {
+  background: var(--blanc);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 700px;
+  text-align: center;
+}
+
+/* Titres */
+.text-rose {
+  color: var(--rose);
+  font-weight: bold;
+}
+
+/* Tableau des infos */
+.table {
+  margin-top: 20px;
+  border: 2px solid var(--rose);
+}
+.table th {
+  background-color: var(--rose-clair);
+  color: var(--noir);
+  font-weight: 600;
+}
+.table td {
+  color: var(--noir);
+}
+
+/* Bouton confirmer */
+.btn-primary {
+  background-color: var(--rose);
+  border: none;
+  font-weight: 500;
+}
+.btn-primary:hover {
+  background-color: var(--noir);
+  color: var(--blanc);
+}
+
+
+
+/* confirmation */
+
+:root {
+  --rose: #e91e63;
+  --rose-clair: #ffb6c1;
+  --blanc: #ffffff;
+  --noir: #000000;
+}
+
+body.confirmation-body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: rgba(255, 182, 193, 0.85); /* fond rose clair avec opacité */
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Conteneur centré */
+.form-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 120px; /* espace sous le header */
+  padding: 20px;
+}
+
+/* Carte de confirmation */
+.confirm-card {
+  background: var(--blanc);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+/* Spinner */
+.spinner-border.text-rose {
+  color: var(--rose);
+}
+
+/* Message de félicitations */
+.alert-success {
+  background-color: var(--rose-clair);
+  color: var(--noir);
+  font-weight: 500;
+  border: 2px solid var(--rose);
+  border-radius: 8px;
+  padding: 15px;
+}
+
+/* Bouton retour */
+.btn-primary {
+  background-color: var(--rose);
+  border: none;
+  font-weight: 500;
+  margin-top: 15px;
+}
+.btn-primary:hover {
+  background-color: var(--noir);
+  color: var(--blanc);
+}
+
+
+
+/* inscription */
+:root {
+  --rose: #e91e63;
+  --rose-clair: #ffb6c1;
+  --blanc: #ffffff;
+  --noir: #000000;
+}
+
+body.inscription-body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: rgba(255, 182, 193, 0.9); /* rose clair brillant avec opacité */
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section formulaire centrée */
+.form-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;   /* centre horizontalement */
+  align-items: center;       /* centre verticalement */
+  padding: 40px 20px;
+  margin-top: 100px;         /* espace sous le header */
+  margin-bottom: 40px;       /* espace avant le footer */
+}
+
+/* Carte du formulaire */
+.register-card {
+  background: var(--blanc);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 900px; /* plus large pour aligner les champs horizontalement */
+}
+
+/* Titres */
+.text-rose {
+  color: var(--rose);
+  font-weight: bold;
+}
+
+/* Champs */
+.form-control {
+  border: 2px solid var(--rose);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+.form-control:focus {
+  border-color: var(--noir);
+  box-shadow: 0 0 6px rgba(233,30,99,0.5);
+}
+
+/* Bouton */
+.btn-primary {
+  background-color: var(--rose);
+  border: none;
+  font-weight: 500;
+}
+.btn-primary:hover {
+  background-color: var(--noir);
+  color: var(--blanc);
+}
+
+/* Checkbox et radio */
+.form-check-label {
+  font-weight: 500;
+  color: var(--noir);
+}
+.form-check-input:checked {
+  background-color: var(--rose);
+  border-color: var(--rose);
+}
+
+
+/* connexion */
+:root {
+  --rose: #e91e63;
+  --rose-clair: #ffb6c1;
+  --blanc: #ffffff;
+  --noir: #000000;
+}
+
+body.connexion-body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: rgba(255, 182, 193, 0.9); /* rose clair brillant avec opacité */
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section formulaire centrée */
+.form-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;   /* centre horizontalement */
+  align-items: center;       /* centre verticalement */
+  padding: 40px 20px;
+  margin-top: 100px;         /* espace sous le header */
+  margin-bottom: 40px;       /* espace avant le footer */
+}
+
+/* Carte de connexion */
+.login-card {
+  background: var(--blanc);
+  color: var(--noir);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Hamburger blanc pur */
+.navbar .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255,255,255,1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+/* Titres */
+.text-rose {
+  color: var(--rose);
+  font-weight: bold;
+}
+
+/* Champs */
+.form-control {
+  border: 2px solid var(--rose);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+.form-control:focus {
+  border-color: var(--noir);
+  box-shadow: 0 0 6px rgba(233,30,99,0.5);
+}
+
+/* Bouton */
+.btn-primary {
+  background-color: var(--rose);
+  border: none;
+  font-weight: 500;
+}
+.btn-primary:hover {
+  background-color: var(--noir);
+  color: var(--blanc);
+}
+
+/* Footer */
+.footer {
+  background-color: var(--noir);
+  color: var(--blanc);
+  padding: 20px 0;
+}
+.footer a {
+  color: var(--rose);
+  text-decoration: none;
+}
+.footer a:hover {
+  text-decoration: underline;
+}
+
+
+
+/* Formulaire moderne et harmonisé */
+.contact-card {
+  background-color: var(--noir);
+  color: var(--blanc);
+  border-radius: 15px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 8px 25px rgba(233, 30, 99, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(233, 30, 99, 0.6);
+}
+
+.form-control {
+  border-radius: 8px;
+  border: 1px solid var(--rose-light);
+  background-color: var(--noir);
+  color: var(--blanc);
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.form-control:focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 8px rgba(233, 30, 99, 0.4);
+  background-color: var(--noir);
+  color: var(--blanc);
+}
+
+.btn-rose {
+  background-color: var(--rose);
+  color: var(--blanc);
+  border: none;
+  border-radius: 50px;
+  padding: 12px 25px;
+  font-weight: bold;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-rose:hover {
+  background-color: var(--blanc);
+  color: var(--noir);
+  border: 1px solid var(--rose);
+}
+
+/* Responsive padding */
+@media (max-width: 768px) {
+  .contact-card {
+    padding: 30px 20px;
+  }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 576px) {
+
+  .site-header .navbar {
+    padding: 10px 20px;
+  }
+
+  .nav-menu {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-right: 0;
+  }
+
+  .hero {
+    margin-top: 60px;
+    min-height: 60vh;
+  }
+
+  .hero-content {
+    padding: 20px;
+  }
+
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  section {
+    padding: 60px 20px;
+  }
+
+  .stats .row {
+    flex-wrap: wrap; /* autorise retour à la ligne */
+  }
+
+  .stats .col-md-3 {
+    margin: 10px 0;
+  }
+
+  .register-card,
+  .verify-card,
+  .confirm-card,
+  .login-card {
+    max-width: 100%;
+  }
+
+}
+
+/* ================= TABLETTE ================= */
+@media (min-width: 577px) and (max-width: 992px) {
+
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-content p {
+    font-size: 1.1rem;
+  }
+
+  .stats .row {
+    flex-wrap: wrap;
+  }
+
+  .stats .col-md-3 {
+    margin: 10px;
+  }
+
+}
+
+
+/* ================= GRAND ECRAN ================= */
+@media (min-width: 1200px) {
+
+  .hero-content h1 {
+    font-size: 3.5rem;
+  }
+
+  .hero-content p {
+    font-size: 1.3rem;
+  }
+
+}

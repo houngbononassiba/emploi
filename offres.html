@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Offres d'emploi - Emploi+</title>
+  <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="home-body">
+
+  <!-- Header -->
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+    <div class="container-fluid">
+
+      <a class="navbar-brand" href="#">
+        <span class="logo-text">Emploi+</span>
+      </a>
+
+      <!-- ✅ Bouton hamburger -->
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- ✅ Menu avec ID -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto nav-menu">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="./index.html">Accueil</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="./offres.html">Offres d'emploi</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="./inscription.html">Inscription</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="./connexion.html">Connexion</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="./contact.html">Contact</a>
+          </li>
+
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+</header>
+
+  <!-- Section Offres -->
+  <section class="offres">
+  <div class="container">
+    <h2 class="text-center mb-5">Offres d'emploi</h2>
+    <div class="row">
+
+      <!-- Offre 1 -->
+      <div class="col-12 col-sm-6 col-md-3 col-lg-3 col-xl-3 mb-4">
+        <div class="card offre-card h-100">
+          <div class="card-body">
+            <h5 class="card-title text-rose">Développeur Full Stack</h5>
+            <p class="card-text">TechVision Solutions</p>
+            <p>📍 Paris | CDI</p>
+            <p>💰 55 000 € - 75 000 €</p>
+            <button class="btn btn-primary w-100 mt-2" onclick="redirectCompetences(1)">Voir compétences</button>
+            <button class="btn btn-outline-primary w-100 mt-2" onclick="redirectDetails(1)">Voir détails</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offre 2 -->
+      <div class="col-12 col-sm-6 col-md-3 col-lg-3 col-xl-3 mb-4">
+        <div class="card offre-card h-100">
+          <div class="card-body">
+            <h5 class="card-title text-rose">UI/UX Designer</h5>
+            <p class="card-text">CreativeHub Design</p>
+            <p>📍 Lyon | CDI</p>
+            <p>💰 40 000 € - 55 000 €</p>
+            <button class="btn btn-primary w-100 mt-2" onclick="redirectCompetences(2)">Voir compétences</button>
+            <button class="btn btn-outline-primary w-100 mt-2" onclick="redirectDetails(2)">Voir détails</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offre 3 -->
+      <div class="col-12 col-sm-6 col-md-3 col-lg-3 col-xl-3 mb-4">
+        <div class="card offre-card h-100">
+          <div class="card-body">
+            <h5 class="card-title text-rose">Consultant IT Cloud</h5>
+            <p class="card-text">FinanceCore International</p>
+            <p>📍 Toulouse | CDI</p>
+            <p>💰 52 000 € - 72 000 €</p>
+            <button class="btn btn-primary w-100 mt-2" onclick="redirectCompetences(3)">Voir compétences</button>
+            <button class="btn btn-outline-primary w-100 mt-2" onclick="redirectDetails(3)">Voir détails</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offre 4 -->
+      <div class="col-12 col-sm-6 col-md-3 col-lg-3 col-xl-3 mb-4">
+        <div class="card offre-card h-100">
+          <div class="card-body">
+            <h5 class="card-title text-rose">Comptable Consolidation</h5>
+            <p class="card-text">FinanceCore International</p>
+            <p>📍 Bordeaux | CDI</p>
+            <p>💰 45 000 € - 60 000 €</p>
+            <button class="btn btn-primary w-100 mt-2" onclick="redirectCompetences(4)">Voir compétences</button>
+            <button class="btn btn-outline-primary w-100 mt-2" onclick="redirectDetails(4)">Voir détails</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offre 5 -->
+      <div class="col-12 col-sm-6 col-md-3 col-lg-3 col-xl-3 mb-4">
+        <div class="card offre-card h-100">
+          <div class="card-body">
+            <h5 class="card-title text-rose">Spécialiste SEO/SEM</h5>
+            <p class="card-text">CreativeHub Design</p>
+            <p>📍 Lyon | CDI</p>
+            <p>💰 38 000 € - 50 000 €</p>
+            <button class="btn btn-primary w-100 mt-2" onclick="redirectCompetences(5)">Voir compétences</button>
+            <button class="btn btn-outline-primary w-100 mt-2" onclick="redirectDetails(5)">Voir détails</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offre 6 -->
+      <div class="col-12 col-sm-6 col-md-3 col-lg-3 col-xl-3 mb-4">
+        <div class="card offre-card h-100">
+          <div class="card-body">
+            <h5 class="card-title text-rose">Data Analyst</h5>
+            <p class="card-text">DataCorp Analytics</p>
+            <p>📍 Marseille | CDI</p>
+            <p>💰 42 000 € - 58 000 €</p>
+            <button class="btn btn-primary w-100 mt-2" onclick="redirectCompetences(6)">Voir compétences</button>
+            <button class="btn btn-outline-primary w-100 mt-2" onclick="redirectDetails(6)">Voir détails</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offre 7 -->
+      <div class="col-12 col-sm-6 col-md-3 col-lg-3 col-xl-3 mb-4">
+        <div class="card offre-card h-100">
+          <div class="card-body">
+            <h5 class="card-title text-rose">Chef de Projet Digital</h5>
+            <p class="card-text">WebInnov Agency</p>
+            <p>📍 Paris | CDI</p>
+            <p>💰 50 000 € - 70 000 €</p>
+            <button class="btn btn-primary w-100 mt-2" onclick="redirectCompetences(7)">Voir compétences</button>
+            <button class="btn btn-outline-primary w-100 mt-2" onclick="redirectDetails(7)">Voir détails</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offre 8 -->
+      <div class="col-12 col-sm-6 col-md-3 col-lg-3 col-xl-3 mb-4">
+        <div class="card offre-card h-100">
+          <div class="card-body">
+            <h5 class="card-title text-rose">Responsable Marketing</h5>
+            <p class="card-text">MarketPro Solutions</p>
+            <p>📍 Lille | CDI</p>
+            <p>💰 48 000 € - 65 000 €</p>
+            <button class="btn btn-primary w-100 mt-2" onclick="redirectCompetences(8)">Voir compétences</button>
+            <button class="btn btn-outline-primary w-100 mt-2" onclick="redirectDetails(8)">Voir détails</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-4 mb-4">
+          <h5 class="text-rose">Liens utiles</h5>
+          <ul class="footer-list">
+            <li><a href="offres.html">Nos Offres</a></li>
+            <li><a href="inscription.html">Inscription</a></li>
+            <li><a href="connexion.html">Connexion</a></li>
+            <li><a href="index.html">Accueil</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-4 mb-4">
+          <h5 class="text-rose">Réseaux sociaux</h5>
+          <ul class="footer-list">
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">TikTok</a></li>
+            <li><a href="#">WhatsApp</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-4 mb-4">
+          <h5 class="text-rose">Contact</h5>
+          <p>Adresse : Cotonou, Bénin</p>
+          <p>Téléphone : +229 90 00 00 00</p>
+          <p>Email : contact@emploi-plus.com</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./bootstrap/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Redirection vers les compétences
+  function redirectCompetences(id) {
+    window.location.href = "competences-details.html?id=" + id + "&view=competences";
+  }
+
+  // Redirection vers les détails
+  function redirectDetails(id) {
+    window.location.href = "competences-details.html?id=" + id + "&view=details";
+  }
+
+  // Fonction pour postuler à une offre
+  function postuler(metier) {
+    // Enregistrer le métier choisi
+    localStorage.setItem("metierChoisi", metier);
+
+    // Rediriger vers la page d'inscription
+    window.location.href = "inscription.html";
+  }
+</script>
+</body>
+</html>

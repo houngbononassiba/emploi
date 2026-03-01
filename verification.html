@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Vérification - Emploi+</title>
+  <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="verification-body">
+
+  <!-- Header (identique à index/offres) -->
+ <header class="site-header">
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container-fluid">
+
+      <a class="navbar-brand" href="#">
+        <span class="logo-text">Emploi+</span>
+      </a>
+
+      <!-- ✅ Bouton hamburger -->
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- ✅ Menu avec ID -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto nav-menu">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="./index.html">Accueil</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="./offres.html">Offres d'emploi</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="./inscription.html">Inscription</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="./connexion.html">Connexion</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="./contact.html">Contact</a>
+          </li>
+
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+</header>
+
+  <!-- Section principale -->
+  <div class="container form-container">
+    <div class="verify-card">
+      <h2 class="text-center text-rose">Vérification des informations</h2>
+      <div id="infos" class="mt-3"></div>
+      <div class="text-center mt-4">
+        <button class="btn btn-primary w-50" id="confirmBtn">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+   <footer class="footer">
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <div class="col-md-4 mb-4">
+          <h5 class="text-rose">Liens utiles</h5>
+          <ul class="footer-list">
+            <li><a href="offres.html">Nos Offres</a></li>
+            <li><a href="inscription.html">Inscription</a></li>
+            <li><a href="connexion.html">Connexion</a></li>
+            <li><a href="index.html">Accueil</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5 class="text-rose">Réseaux sociaux</h5>
+          <ul class="footer-list">
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">TikTok</a></li>
+            <li><a href="#">WhatsApp</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5 class="text-rose">Contact</h5>
+          <p>Adresse : Cotonou, Bénin</p>
+          <p>Téléphone : +229 90 00 00 00</p>
+          <p>Email : contact@emploi-plus.com</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Récupérer infos depuis localStorage
+    const infos = JSON.parse(localStorage.getItem("infos"));
+    const infosDiv = document.getElementById("infos");
+
+    if(infos){
+      infosDiv.innerHTML = `
+        <table class="table table-bordered">
+          <tbody>
+            <tr><th>Nom complet</th><td>${infos.nom}</td></tr>
+            <tr><th>Email</th><td>${infos.email}</td></tr>
+            <tr><th>Numéro</th><td>${infos.numero}</td></tr>
+            <tr><th>Date de naissance</th><td>${infos.naissance}</td></tr>
+            <tr><th>Sexe</th><td>${infos.sexe}</td></tr>
+            <tr><th>Langues parlées</th><td>${infos.langues.join(", ")}</td></tr>
+            <tr><th>Motivation</th><td>${infos.motivation}</td></tr>
+            <tr><th>Métier choisi</th><td>${infos.metier}</td></tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    // Bouton confirmer
+    document.getElementById("confirmBtn").addEventListener("click", function(){
+      window.location.href = "confirmation.html";
+    });
+  </script>
+</body>
+</html>
